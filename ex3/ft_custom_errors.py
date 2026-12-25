@@ -6,12 +6,12 @@ class GardenError(Exception):
 
 class PlantError(GardenError):
     def __init__(self, message: str = "Unknown plant error"):
-        GardenError.__init__(self, message)
+        Exception.__init__(self, message)
 
 
 class WaterError(GardenError):
     def __init__(self, message: str = "Unknown plant error"):
-        GardenError.__init__(self, message)
+        Exception.__init__(self, message)
 
 
 def check_plant(days: int) -> None:
@@ -35,14 +35,14 @@ def testing_errors() -> None:
         print("Testing PlantError...")
         check_plant(2)
     except PlantError as plant:
-        print("Caught PlantError:", plant.args[0])
+        print("Caught PlantError:", plant)
         print()
 
     try:
         print("Testing WaterError...")
         check_water(4)
     except WaterError as water:
-        print("Caught WaterError:", water.args[0])
+        print("Caught WaterError:", water)
         print()
 
     try:
